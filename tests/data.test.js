@@ -16,10 +16,12 @@ test("five distinct public station assignments and provider parameters", () => {
   assert.equal(locations.length, 5);
   assert.equal(new Set(locations.map((item) => item.station.id)).size, 5);
   for (const location of locations) {
-    const weather = weatherUrl(location).searchParams;
+    const weather = weatherUrl(location, "2026-12-13").searchParams;
     const tide = tideUrl(location.station.id, "2026-12-13").searchParams;
     assert.equal(weather.get("timezone"), "America/New_York");
     assert.equal(weather.get("timeformat"), "unixtime");
+    assert.equal(weather.get("start_date"), "2026-12-13");
+    assert.equal(weather.get("end_date"), "2026-12-13");
     assert.equal(tide.get("station"), location.station.id);
     assert.equal(tide.get("interval"), "hilo");
     assert.equal(tide.get("datum"), "MLLW");

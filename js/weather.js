@@ -3,13 +3,14 @@ import { finiteNumber, floridaDate } from "./formatters.js";
 export const WEATHER_ENDPOINT = "https://api.open-meteo.com/v1/forecast";
 const FIELDS = ["temperature_2m", "wind_speed_10m", "wind_direction_10m", "pressure_msl"];
 
-export function weatherUrl(location) {
+export function weatherUrl(location, selectedDate) {
   const url = new URL(WEATHER_ENDPOINT);
   url.search = new URLSearchParams({
     latitude: String(location.latitude), longitude: String(location.longitude),
     current: FIELDS.join(","), hourly: FIELDS.join(","),
     temperature_unit: "fahrenheit", wind_speed_unit: "mph",
-    timezone: "America/New_York", timeformat: "unixtime", forecast_days: "1",
+    timezone: "America/New_York", timeformat: "unixtime",
+    start_date: selectedDate, end_date: selectedDate,
   });
   return url;
 }
@@ -42,7 +43,7 @@ export function parseWeather(data, selectedDate) {
 }
 
 export async function fetchWeather(location, selectedDate, { signal, fetcher = fetch } = {}) {
-  const response = await fetcher(weatherUrl(location), { signal });
+  const response = await fetcher(weatherUrl(location, selectedDate), { signal });
   if (!response.ok) throw new Error(response.status === 429 ? "Weather rate limit reached" : `Weather HTTP ${response.status}`);
   let data;
   try { data = await response.json(); } catch { throw new Error("Malformed weather JSON"); }

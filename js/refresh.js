@@ -2,7 +2,7 @@ import { floridaDate } from "./formatters.js";
 
 // One retrieval cycle at a time. A location change aborts its predecessor;
 // the queued cycle begins only after the old cycle has settled.
-export function createRefreshController(run, { intervalMs = 15 * 60 * 1000, clock = () => new Date() } = {}) {
+export function createRefreshController(run, { intervalMs = 15 * 60 * 1000, clock = () => new Date(), setIntervalFn = setInterval, clearIntervalFn = clearInterval, onDateChange = () => {} } = {}) {
   let active = null;
   let queued = false;
   let generation = 0;
@@ -22,16 +22,17 @@ export function createRefreshController(run, { intervalMs = 15 * 60 * 1000, cloc
     return promise;
   };
   const request = ({ replace = false } = {}) => {
-    day = floridaDate(clock());
+    const next = floridaDate(clock());
+    if (next !== day) { day = next; onDateChange(next); }
     if (replace && active) { generation++; active.controller.abort(); }
     return start();
   };
   const checkDay = () => { const next = floridaDate(clock()); if (next !== day) { request({ replace: true }); return true; } return false; };
   return {
-    start() { request(); timer = setInterval(() => { if (!checkDay()) request(); }, intervalMs); },
+    start() { request(); timer = setIntervalFn(() => { if (!checkDay()) request(); }, intervalMs); },
     refresh: () => request({ replace: true }),
     locationChanged: () => request({ replace: true }),
     checkDay,
-    stop() { clearInterval(timer); queued = false; generation++; active?.controller.abort(); },
+    stop() { clearIntervalFn(timer); queued = false; generation++; active?.controller.abort(); },
   };
 }
