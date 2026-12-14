@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082b45">
+  <title>Florida Keys Environmental Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div><p class="eyebrow">University of Minnesota · CA 1040</p><h1>Florida Keys Environmental Dashboard</h1><p>Public modeled weather and NOAA tide predictions</p></div>
+      <div class="controls"><label for="location">Location</label><select id="location" aria-label="Select Florida Keys location"></select><button id="refresh" type="button">Refresh data</button></div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro"><div><p class="eyebrow">Florida local day</p><h2 id="selected-location">Key Largo</h2><p id="date-label">Loading date…</p></div><p id="overall-status" role="status" aria-live="polite">Loading public data…</p></div>
+    <section class="panel" aria-labelledby="weather-heading"><div class="section-heading"><div><p class="eyebrow">Open-Meteo · modeled, not measured</p><h3 id="weather-heading">Current weather</h3></div><p id="weather-status" role="status">Loading…</p></div>
+      <dl class="metrics"><div><dt>Air temperature · 2 m</dt><dd id="temperature">Data unavailable</dd></div><div><dt>Wind speed · 10 m</dt><dd id="wind-speed">Data unavailable</dd></div><div><dt>Wind direction · 10 m</dt><dd id="wind-direction">Data unavailable</dd></div><div><dt>Mean sea-level pressure</dt><dd id="pressure">Data unavailable</dd></div></dl>
+      <p class="meta">Model time: <span id="model-time">Data unavailable</span> · Last successful retrieval: <span id="weather-retrieved">Data unavailable</span></p>
+    </section>
+    <div class="columns">
+      <section class="panel" aria-labelledby="hourly-heading"><div class="section-heading"><div><p class="eyebrow">Selected Florida calendar day</p><h3 id="hourly-heading">Hourly modeled forecast</h3></div></div><div class="table-scroll"><table><thead><tr><th scope="col">Time</th><th scope="col">Temp</th><th scope="col">Wind</th><th scope="col">Direction</th><th scope="col">Pressure</th></tr></thead><tbody id="hourly-body"><tr><td colspan="5">Data unavailable</td></tr></tbody></table></div></section>
+      <section class="panel" aria-labelledby="tide-heading"><div class="section-heading"><div><p class="eyebrow">NOAA CO-OPS · predictions</p><h3 id="tide-heading">Daily high and low tides</h3></div><p id="tide-status" role="status">Loading…</p></div><p class="station">Station: <a id="station-link" href="https://tidesandcurrents.noaa.gov/" target="_blank" rel="noopener noreferrer">Data unavailable</a><span id="station-setting"></span></p><p class="meta">Heights in feet relative to <abbr title="Mean Lower Low Water">MLLW</abbr>. Times are station local with daylight saving adjustment.</p><div class="table-scroll"><table><thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Height</th></tr></thead><tbody id="tide-body"><tr><td colspan="3">Data unavailable</td></tr></tbody></table></div><p class="meta">Last successful retrieval: <span id="tide-retrieved">Data unavailable</span></p></section>
+    </div>
+    <footer><p>Weather: <a href="https://open-meteo.com/en/docs">Open-Meteo Forecast API</a>. Tide predictions and station metadata: <a href="https://tidesandcurrents.noaa.gov/">NOAA CO-OPS</a>. Forecasts and tide predictions are estimates; conditions can differ locally. This page retrieves data only while open.</p></footer>
+  </main>
+</body>
+</html>
